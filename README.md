@@ -58,10 +58,16 @@ N аккаунтов как `accounts/bot-1.json … bot-N.json` и переда
 
 ```sh
 node scripts/harvest.mjs --limit 200        # быстрый прогон: 200 кандидатов
-node scripts/harvest.mjs                    # полный прогон
+node scripts/harvest.mjs                    # боевой прогон: срез 4000 кандидатов
+node scripts/harvest.mjs --max-candidates 0 # проверить вообще все (долго)
 node scripts/check.mjs --file out/proxies.txt --out out
 GAME_HOST=... GAME_PORT=... node scripts/check.mjs
 ```
+
+Публичные списки дают сотни тысяч адресов; за один job столько не проверить,
+поэтому harvest берёт первые `--max-candidates` (default 4000) уникальных
+кандидатов вперемешку по источникам и протоколам. `--limit N` — жёсткий
+потолок для тестов.
 
 `raid.mjs` локально:
 

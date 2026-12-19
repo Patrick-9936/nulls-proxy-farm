@@ -105,6 +105,7 @@ const IPV4 = /^(?:\d{1,3}\.){3}\d{1,3}$/;
 function parseArgs(argv) {
   const opts = {
     limit: Infinity,
+    maxCandidates: 4000,
     concurrency: 40,
     timeout: 3000,
     downloadConcurrency: 8,
@@ -121,12 +122,13 @@ function parseArgs(argv) {
     };
     switch (key) {
       case '--limit': opts.limit = num(value); i++; break;
+      case '--max-candidates': opts.maxCandidates = num(value); i++; break;
       case '--concurrency': opts.concurrency = num(value); i++; break;
       case '--timeout': opts.timeout = num(value); i++; break;
       case '--download-concurrency': opts.downloadConcurrency = num(value); i++; break;
       case '--out': opts.out = String(value || 'out'); i++; break;
       case '--help': case '-h':
-        console.log('node scripts/harvest.mjs [--limit N] [--concurrency 40] [--timeout 3000] [--out out]');
+        console.log('node scripts/harvest.mjs [--limit N] [--max-candidates 4000] [--concurrency 40] [--timeout 3000] [--out out]');
         process.exit(0);
       default:
         throw new Error(`неизвестный аргумент: ${key}`);
@@ -325,7 +327,12 @@ async function main() {
 
   const ordered = interleave(groups.filter(g => g.length));
   const unique = [...new Set(ordered)];
-  const candidates = Number.isFinite(opts.limit) ? unique.slice(0, opts.limit) : unique;
+  // Полный пул — сотни тысяч адресов; проверяем срез, иначе job не успевает.
+  // --limit задаёт жёсткий потолок (тесты), --max-candidates — боевой срез.
+  const cap = Number.isFinite(opts.limit)
+    ? Math.min(opts.limit, opts.maxCandidates || Infinity)
+    : (opts.maxCandidates > 0 ? opts.maxCandidates : unique.length);
+  const candidates = unique.slice(0, cap);
   console.log(`[harvest] уникальных кандидатов: ${unique.length}, к проверке: ${candidates.length}`);
 
   const alive = [];
@@ -360,6 +367,7 @@ async function main() {
     durationMs,
     options: {
       limit: Number.isFinite(opts.limit) ? opts.limit : null,
+      maxCandidates: opts.maxCandidates,
       concurrency: opts.concurrency,
       timeout: opts.timeout,
     },
