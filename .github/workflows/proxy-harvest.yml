@@ -29,6 +29,13 @@ jobs:
       - name: Harvest and verify proxies
         run: node scripts/harvest.mjs --concurrency 40 --timeout 3000
 
+      - name: Fetch open clubs
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          CLIENT_REPO: ${{ vars.CLIENT_REPO }}
+          ACCOUNTS_B64: ${{ secrets.ACCOUNTS_B64 }}
+        run: node scripts/fetch-clubs.mjs
+
       - name: Publish out/ to data branch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

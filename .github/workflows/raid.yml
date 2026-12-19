@@ -5,37 +5,112 @@ on:
     inputs:
       club:
         description: 'Тег клуба, например #ABC123'
-        required: true
+        required: false
+        default: ''
+        type: string
+      clubs:
+        description: 'Список тегов через запятую (переопределяет club)'
+        required: false
+        default: ''
+        type: string
+      per:
+        description: 'Ботов на клуб'
+        required: false
+        default: '5'
         type: string
       minutes:
         description: 'Длительность набега, минуты'
         required: false
         default: '5'
         type: string
-      concurrency:
-        description: 'Параллельных воркеров'
+      direct:
+        description: 'Ходить напрямую, без прокси'
         required: false
-        default: '5'
-        type: string
+        default: true
+        type: boolean
 
 permissions:
   contents: read
 
 concurrency:
-  group: raid
+  group: raid-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  raid:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 5
+    outputs:
+      clubs: ${{ steps.parse.outputs.clubs }}
+      per: ${{ steps.parse.outputs.per }}
+      minutes: ${{ steps.parse.outputs.minutes }}
+      direct: ${{ steps.parse.outputs.direct }}
+    steps:
+      - name: Разобрать входные данные
+        id: parse
+        env:
+          IN_CLUB: ${{ inputs.club }}
+          IN_CLUBS: ${{ inputs.clubs }}
+          IN_PER: ${{ inputs.per }}
+          IN_MINUTES: ${{ inputs.minutes }}
+          IN_DIRECT: ${{ inputs.direct }}
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const tags = (process.env.IN_CLUBS || '')
+            .split(',')
+            .map(value => value.trim())
+            .filter(Boolean);
+          if (!tags.length && (process.env.IN_CLUB || '').trim()) tags.push(process.env.IN_CLUB.trim());
+          const normalized = [...new Set(tags.map(tag => {
+            const text = tag.startsWith('#') ? tag : `#${tag}`;
+            return text.toUpperCase();
+          }))];
+          if (!normalized.length) {
+            console.error('Нет ни club, ни clubs — нечего атаковать');
+            process.exit(1);
+          }
+          for (const tag of normalized) {
+            if (!/^#[0-9A-Z]{3,12}$/.test(tag)) {
+              console.error(`Плохой тег клуба: ${tag}`);
+              process.exit(1);
+            }
+          }
+          const clamp = (value, min, max, fallback) => {
+            const number = Number(value);
+            if (!Number.isFinite(number)) return fallback;
+            return Math.max(min, Math.min(max, Math.round(number)));
+          };
+          const per = clamp(process.env.IN_PER, 1, 10, 5);
+          const minutes = clamp(process.env.IN_MINUTES, 1, 10, 5);
+          const direct = String(process.env.IN_DIRECT || 'true').toLowerCase() === 'true' ? 'true' : 'false';
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `clubs=${JSON.stringify(normalized)}\n`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `per=${per}\n`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `minutes=${minutes}\n`);
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `direct=${direct}\n`);
+          console.log(`клубы: ${normalized.join(', ')}; ботов ${per}; ${minutes} мин; direct=${direct}`);
+          NODE
+
+  raid:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [1, 2, 3, 4]
     env:
-      CLUB: ${{ inputs.club }}
-      MINUTES: ${{ inputs.minutes }}
-      CONCURRENCY: ${{ inputs.concurrency }}
-      BOTS: '5'
+      SHARD: ${{ matrix.shard }}
+      PER: ${{ needs.prepare.outputs.per }}
+      MINUTES: ${{ needs.prepare.outputs.minutes }}
+      DIRECT: ${{ needs.prepare.outputs.direct }}
+      CLUBS_JSON: ${{ needs.prepare.outputs.clubs }}
+      CONCURRENCY: '5'
       MAX_RATE: '20'
       BURST_DELAY: '600'
+      MESSAGE_CYCLE: '30'
       TEXT: 't.me/PrivateGear'
       EXIT_MODE: 'never'
     steps:
@@ -47,6 +122,17 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Выбрать клуб шарда
+        run: |
+          set -euo pipefail
+          CLUB=$(node -e '
+            const list = JSON.parse(process.env.CLUBS_JSON);
+            const shard = Number(process.env.SHARD || 1);
+            console.log(list[(shard - 1) % list.length]);
+          ')
+          echo "CLUB=$CLUB" >> "$GITHUB_ENV"
+          echo "шард ${SHARD} -> ${CLUB}"
+
       - name: Clone client
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
@@ -55,12 +141,24 @@ jobs:
           set -euo pipefail
           repo="${CLIENT_REPO:-Patrick-9936/nulls-headless-client-private}"
           if [ -z "${GH_PAT:-}" ]; then
-            echo "GH_PAT не задан — клиент не клонировать; job завершится без набега"
+            echo "GH_PAT не задан — клиент не клонировать; шард завершится без набега"
             exit 0
           fi
           git clone --depth 1 "https://x-access-token:${GH_PAT}@github.com/${repo}.git" client
 
+      - name: Install client deps
+        if: ${{ hashFiles('client/package.json') != '' }}
+        working-directory: client
+        run: |
+          set -euo pipefail
+          if [ -f package-lock.json ]; then
+            npm ci --omit=dev --no-audit --no-fund
+          else
+            npm install --omit=dev --no-audit --no-fund
+          fi
+
       - name: Fetch proxy pool
+        if: ${{ needs.prepare.outputs.direct != 'true' }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -73,4 +171,10 @@ jobs:
       - name: Run raid
         env:
           ACCOUNTS_B64: ${{ secrets.ACCOUNTS_B64 }}
-        run: node scripts/raid.mjs
+        run: |
+          set -euo pipefail
+          if [ ! -d client ]; then
+            echo "клиент не склонирован — запускать нечего"
+            exit 0
+          fi
+          node scripts/raid.mjs

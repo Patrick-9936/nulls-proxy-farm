@@ -1,0 +1,79 @@
+name: raid-watch
+
+on:
+  schedule:
+    # каждые 2 часа
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: raid-watch
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Собрать список клубов
+        id: clubs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFAULT_CLUBS: ${{ vars.DEFAULT_CLUBS }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          tags=""
+          if curl -fsSL -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+              "https://raw.githubusercontent.com/${{ github.repository }}/data/out/clubs.json" \
+              -o out/clubs.json; then
+            tags=$(node -e '
+              const data = require("./out/clubs.json");
+              const list = (data.clubs || [])
+                .map(club => (typeof club === "string" ? club : club.tag))
+                .filter(Boolean)
+                .slice(0, 4);
+              console.log(list.join(","));
+            ')
+            echo "clubs.json из data: ${tags:-пусто}"
+          else
+            echo "out/clubs.json в data ещё нет"
+          fi
+          if [ -z "$tags" ] && [ -n "${DEFAULT_CLUBS:-}" ]; then
+            tags=$(node -e '
+              console.log(String(process.env.DEFAULT_CLUBS || "")
+                .split(",")
+                .map(value => value.trim())
+                .filter(Boolean)
+                .slice(0, 4)
+                .join(","));
+            ')
+            echo "fallback DEFAULT_CLUBS: $tags"
+          fi
+          if [ -z "$tags" ]; then
+            echo "клубов нет — raid не запускаю"
+          fi
+          echo "tags=$tags" >> "$GITHUB_OUTPUT"
+
+      - name: Запустить raid
+        if: ${{ steps.clubs.outputs.tags != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+          TAGS: ${{ steps.clubs.outputs.tags }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "GH_PAT не задан — dispatch невозможен"
+            exit 0
+          fi
+          gh workflow run raid.yml \
+            --repo "${{ github.repository }}" \
+            -f clubs="$TAGS" \
+            -f per=5 \
+            -f minutes=5 \
+            -f direct=true
+          echo "raid запущен: $TAGS"
