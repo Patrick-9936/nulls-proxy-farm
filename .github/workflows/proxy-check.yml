@@ -1,0 +1,77 @@
+name: proxy-check
+
+on:
+  schedule:
+    # каждые 6 часов
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: proxy-data
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch pool from data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          BASE="https://raw.githubusercontent.com/${{ github.repository }}/data/out"
+          curl -fsSL -H "Authorization: Bearer ${GITHUB_TOKEN}" "$BASE/proxies.txt" -o out/proxies.txt \
+            || echo "out/proxies.txt ещё не опубликован — проверять нечего"
+          curl -fsSL -H "Authorization: Bearer ${GITHUB_TOKEN}" "$BASE/proxies.json" -o out/proxies.json \
+            || true
+
+      - name: Re-check proxies
+        env:
+          GAME_HOST: ${{ secrets.GAME_HOST }}
+          GAME_PORT: ${{ secrets.GAME_PORT }}
+        run: node scripts/check.mjs --file out/proxies.txt --out out --concurrency 40 --timeout 3000
+
+      - name: Publish refreshed pool to data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config --global user.name "proxy-farm-bot"
+          git config --global user.email "proxy-farm-bot@users.noreply.github.com"
+
+          WORK="$RUNNER_TEMP/data"
+          rm -rf "$WORK"
+
+          if git fetch origin data --depth=1 2>/dev/null; then
+            git worktree add --detach "$WORK" FETCH_HEAD
+            git -C "$WORK" checkout -B data
+          else
+            git worktree add --detach "$WORK" HEAD
+            git -C "$WORK" checkout --orphan data
+            git -C "$WORK" rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          rm -rf "$WORK/out"
+          cp -r out "$WORK/out"
+
+          git -C "$WORK" add -A --force
+          if git -C "$WORK" diff --cached --quiet; then
+            echo "пул не изменился — коммит не нужен"
+            exit 0
+          fi
+
+          git -C "$WORK" commit -m "data: перепроверка $(date -u +%FT%TZ) [skip ci]"
+          git -C "$WORK" push origin HEAD:data

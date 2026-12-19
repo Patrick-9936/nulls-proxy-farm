@@ -1,0 +1,63 @@
+name: proxy-harvest
+
+on:
+  schedule:
+    # каждые 30 минут
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: proxy-data
+  cancel-in-progress: false
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Harvest and verify proxies
+        run: node scripts/harvest.mjs --concurrency 40 --timeout 3000
+
+      - name: Publish out/ to data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git config --global user.name "proxy-farm-bot"
+          git config --global user.email "proxy-farm-bot@users.noreply.github.com"
+
+          WORK="$RUNNER_TEMP/data"
+          rm -rf "$WORK"
+
+          if git fetch origin data --depth=1 2>/dev/null; then
+            git worktree add --detach "$WORK" FETCH_HEAD
+            git -C "$WORK" checkout -B data
+          else
+            # ветки data ещё нет — создаём сироту, в ней только out/
+            git worktree add --detach "$WORK" HEAD
+            git -C "$WORK" checkout --orphan data
+            git -C "$WORK" rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          rm -rf "$WORK/out"
+          cp -r out "$WORK/out"
+
+          git -C "$WORK" add -A --force
+          if git -C "$WORK" diff --cached --quiet; then
+            echo "пул не изменился — коммит не нужен"
+            exit 0
+          fi
+
+          git -C "$WORK" commit -m "data: прокси $(date -u +%FT%TZ) [skip ci]"
+          git -C "$WORK" push origin HEAD:data

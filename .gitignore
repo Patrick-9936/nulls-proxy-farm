@@ -1,0 +1,8 @@
+node_modules/
+.env
+.env.*
+*.tgz
+*.tar.gz
+accounts/
+client/
+out/

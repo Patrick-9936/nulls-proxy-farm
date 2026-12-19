@@ -1,0 +1,76 @@
+name: raid
+
+on:
+  workflow_dispatch:
+    inputs:
+      club:
+        description: 'Тег клуба, например #ABC123'
+        required: true
+        type: string
+      minutes:
+        description: 'Длительность набега, минуты'
+        required: false
+        default: '5'
+        type: string
+      concurrency:
+        description: 'Параллельных воркеров'
+        required: false
+        default: '5'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: raid
+  cancel-in-progress: false
+
+jobs:
+  raid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLUB: ${{ inputs.club }}
+      MINUTES: ${{ inputs.minutes }}
+      CONCURRENCY: ${{ inputs.concurrency }}
+      BOTS: '5'
+      MAX_RATE: '20'
+      BURST_DELAY: '600'
+      TEXT: 't.me/PrivateGear'
+      EXIT_MODE: 'never'
+    steps:
+      - name: Checkout farm
+        uses: actions/checkout@v4
+
+      - name: Setup Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Clone client
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          CLIENT_REPO: ${{ vars.CLIENT_REPO }}
+        run: |
+          set -euo pipefail
+          repo="${CLIENT_REPO:-Patrick-9936/nulls-headless-client-private}"
+          if [ -z "${GH_PAT:-}" ]; then
+            echo "GH_PAT не задан — клиент не клонировать; job завершится без набега"
+            exit 0
+          fi
+          git clone --depth 1 "https://x-access-token:${GH_PAT}@github.com/${repo}.git" client
+
+      - name: Fetch proxy pool
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          curl -fsSL -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+            "https://raw.githubusercontent.com/${{ github.repository }}/data/out/proxies.txt" \
+            -o out/proxies.txt || echo "пул из data недоступен — набег пойдёт напрямую"
+
+      - name: Run raid
+        env:
+          ACCOUNTS_B64: ${{ secrets.ACCOUNTS_B64 }}
+        run: node scripts/raid.mjs
