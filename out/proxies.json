@@ -1,0 +1,859 @@
+{
+  "generatedAt": "2026-12-19T10:56:35.322Z",
+  "durationMs": 56758,
+  "options": {
+    "limit": 200,
+    "concurrency": 40,
+    "timeout": 3000
+  },
+  "sources": {
+    "total": 80,
+    "responded": 80,
+    "failed": 0
+  },
+  "candidates": 566024,
+  "checked": 200,
+  "alive": 55,
+  "byProtocol": {
+    "socks5": 19,
+    "socks4": 17,
+    "http": 19
+  },
+  "sourceList": [
+    {
+      "name": "aliilapro-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 8739,
+      "candidates": 440
+    },
+    {
+      "name": "aliilapro-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 14907,
+      "candidates": 735
+    },
+    {
+      "name": "aliilapro-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/ALIILAPRO/Proxy/main/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 12382,
+      "candidates": 598
+    },
+    {
+      "name": "anonym0us-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/Anonym0usWork1221/Free-Proxies/main/proxy_files/http_proxies.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 145726,
+      "candidates": 7291
+    },
+    {
+      "name": "anonym0us-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/Anonym0usWork1221/Free-Proxies/main/proxy_files/socks4_proxies.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 64438,
+      "candidates": 3313
+    },
+    {
+      "name": "anonym0us-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/Anonym0usWork1221/Free-Proxies/main/proxy_files/socks5_proxies.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 136247,
+      "candidates": 7007
+    },
+    {
+      "name": "b4rc0de-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/B4RC0DE-TM/proxy-list/main/HTTP.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 57499,
+      "candidates": 3184
+    },
+    {
+      "name": "b4rc0de-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/B4RC0DE-TM/proxy-list/main/SOCKS4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 19513,
+      "candidates": 1004
+    },
+    {
+      "name": "b4rc0de-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/B4RC0DE-TM/proxy-list/main/SOCKS5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 5117,
+      "candidates": 257
+    },
+    {
+      "name": "clarketm",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/clarketm/proxy-list/master/proxy-list-raw.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 7489,
+      "candidates": 400
+    },
+    {
+      "name": "databay-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/databay-labs/free-proxy-list/master/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 131946,
+      "candidates": 6903
+    },
+    {
+      "name": "databay-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/databay-labs/free-proxy-list/master/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 24036,
+      "candidates": 1232
+    },
+    {
+      "name": "databay-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/databay-labs/free-proxy-list/master/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 13913,
+      "candidates": 719
+    },
+    {
+      "name": "elliott-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/elliottophellia/proxylist/master/results/http/global/http_checked.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 15676,
+      "candidates": 810
+    },
+    {
+      "name": "elliott-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/elliottophellia/proxylist/master/results/socks4/global/socks4_checked.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 10294,
+      "candidates": 527
+    },
+    {
+      "name": "elliott-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/elliottophellia/proxylist/master/results/socks5/global/socks5_checked.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 7958,
+      "candidates": 403
+    },
+    {
+      "name": "geonode-http",
+      "protocol": "http",
+      "url": "https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&sort_by=lastChecked&sort_type=desc&protocols=http",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 233546,
+      "candidates": 500
+    },
+    {
+      "name": "geonode-socks4",
+      "protocol": "socks4",
+      "url": "https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&sort_by=lastChecked&sort_type=desc&protocols=socks4",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 229872,
+      "candidates": 500
+    },
+    {
+      "name": "geonode-socks5",
+      "protocol": "socks5",
+      "url": "https://proxylist.geonode.com/api/proxy-list?limit=500&page=1&sort_by=lastChecked&sort_type=desc&protocols=socks5",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 229752,
+      "candidates": 500
+    },
+    {
+      "name": "hookzof-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/hookzof/socks5_list/master/proxy.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 142505,
+      "candidates": 7335
+    },
+    {
+      "name": "iplocate-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 81273,
+      "candidates": 4181
+    },
+    {
+      "name": "iplocate-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 2075,
+      "candidates": 108
+    },
+    {
+      "name": "iplocate-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 16947,
+      "candidates": 865
+    },
+    {
+      "name": "jetkai-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 34484,
+      "candidates": 1801
+    },
+    {
+      "name": "jetkai-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 31357,
+      "candidates": 1603
+    },
+    {
+      "name": "jetkai-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/jetkai/proxy-list/main/online-proxies/txt/proxies-socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 8003,
+      "candidates": 405
+    },
+    {
+      "name": "mmpx12-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/mmpx12/proxy-list/master/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 10260,
+      "candidates": 530
+    },
+    {
+      "name": "mmpx12-https",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/mmpx12/proxy-list/master/https.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 2077,
+      "candidates": 103
+    },
+    {
+      "name": "mmpx12-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/mmpx12/proxy-list/master/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 13024,
+      "candidates": 661
+    },
+    {
+      "name": "mmpx12-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/mmpx12/proxy-list/master/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 5538,
+      "candidates": 279
+    },
+    {
+      "name": "monosans-all",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/all.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 49971,
+      "candidates": 1814
+    },
+    {
+      "name": "monosans-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 16226,
+      "candidates": 842
+    },
+    {
+      "name": "monosans-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 11316,
+      "candidates": 578
+    },
+    {
+      "name": "monosans-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 7785,
+      "candidates": 392
+    },
+    {
+      "name": "murongpig-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/MuRongPIG/Proxy-Master/main/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 1863659,
+      "candidates": 101601
+    },
+    {
+      "name": "murongpig-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/MuRongPIG/Proxy-Master/main/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 1647319,
+      "candidates": 89691
+    },
+    {
+      "name": "murongpig-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/MuRongPIG/Proxy-Master/main/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 1845372,
+      "candidates": 100644
+    },
+    {
+      "name": "openproxylist-http",
+      "protocol": "http",
+      "url": "https://api.openproxylist.xyz/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 113350,
+      "candidates": 5989
+    },
+    {
+      "name": "openproxylist-socks4",
+      "protocol": "socks4",
+      "url": "https://api.openproxylist.xyz/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 104551,
+      "candidates": 5407
+    },
+    {
+      "name": "openproxylist-socks5",
+      "protocol": "socks5",
+      "url": "https://api.openproxylist.xyz/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 202393,
+      "candidates": 10394
+    },
+    {
+      "name": "proxifly-all",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/all/data.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 382343,
+      "candidates": 13916
+    },
+    {
+      "name": "proxifly-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/http/data.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 116625,
+      "candidates": 4514
+    },
+    {
+      "name": "proxifly-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks4/data.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 36139,
+      "candidates": 1272
+    },
+    {
+      "name": "proxifly-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/protocols/socks5/data.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 208520,
+      "candidates": 7335
+    },
+    {
+      "name": "proxy4parsing-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/proxy4parsing/proxy-list/main/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 340890,
+      "candidates": 19031
+    },
+    {
+      "name": "proxyscrape-github-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/proxyscrape/free-proxy-list/main/proxies/protocols/socks5/data.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 17469,
+      "candidates": 612
+    },
+    {
+      "name": "proxyscrape-http",
+      "protocol": "http",
+      "url": "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&protocol=http&proxy_format=ipport&format=text",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 9338,
+      "candidates": 470
+    },
+    {
+      "name": "proxyscrape-socks4",
+      "protocol": "socks4",
+      "url": "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&protocol=socks4&proxy_format=ipport&format=text",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 13659,
+      "candidates": 679
+    },
+    {
+      "name": "proxyscrape-socks5",
+      "protocol": "socks5",
+      "url": "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&protocol=socks5&proxy_format=ipport&format=text",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 12969,
+      "candidates": 628
+    },
+    {
+      "name": "proxyspace-http",
+      "protocol": "http",
+      "url": "https://proxyspace.pro/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 76198,
+      "candidates": 4047
+    },
+    {
+      "name": "proxyspace-socks4",
+      "protocol": "socks4",
+      "url": "https://proxyspace.pro/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 98797,
+      "candidates": 5099
+    },
+    {
+      "name": "proxyspace-socks5",
+      "protocol": "socks5",
+      "url": "https://proxyspace.pro/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 192154,
+      "candidates": 9877
+    },
+    {
+      "name": "prxchk-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/prxchk/proxy-list/main/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 1113,
+      "candidates": 58
+    },
+    {
+      "name": "prxchk-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/prxchk/proxy-list/main/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 618,
+      "candidates": 32
+    },
+    {
+      "name": "prxchk-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/prxchk/proxy-list/main/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 190,
+      "candidates": 10
+    },
+    {
+      "name": "rdavydov-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/rdavydov/proxy-list/main/proxies/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 10603,
+      "candidates": 554
+    },
+    {
+      "name": "rdavydov-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/rdavydov/proxy-list/main/proxies/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 12287,
+      "candidates": 630
+    },
+    {
+      "name": "rdavydov-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/rdavydov/proxy-list/main/proxies/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 4886,
+      "candidates": 247
+    },
+    {
+      "name": "roosterkid-https",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/HTTPS_RAW.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 2774,
+      "candidates": 144
+    },
+    {
+      "name": "roosterkid-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/SOCKS4_RAW.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 2889,
+      "candidates": 150
+    },
+    {
+      "name": "roosterkid-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/roosterkid/openproxylist/main/SOCKS5_RAW.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 137,
+      "candidates": 7
+    },
+    {
+      "name": "saisuiu-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/saisuiu/Lionkings-Http-Proxys-Proxies/main/cnfree.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 3877,
+      "candidates": 200
+    },
+    {
+      "name": "shiftytr-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 742,
+      "candidates": 40
+    },
+    {
+      "name": "shiftytr-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 13007,
+      "candidates": 661
+    },
+    {
+      "name": "shiftytr-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 5521,
+      "candidates": 279
+    },
+    {
+      "name": "speedx-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 46966,
+      "candidates": 2485
+    },
+    {
+      "name": "speedx-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 41565,
+      "candidates": 2167
+    },
+    {
+      "name": "speedx-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 39055,
+      "candidates": 2037
+    },
+    {
+      "name": "vakhov-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 9789,
+      "candidates": 524
+    },
+    {
+      "name": "vakhov-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 3458,
+      "candidates": 165
+    },
+    {
+      "name": "vakhov-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/vakhov/fresh-proxy-list/master/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 436,
+      "candidates": 21
+    },
+    {
+      "name": "zaeem20-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/Zaeem20/FREE_PROXIES_LIST/master/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 1551,
+      "candidates": 82
+    },
+    {
+      "name": "zaeem20-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/Zaeem20/FREE_PROXIES_LIST/master/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 1191,
+      "candidates": 63
+    },
+    {
+      "name": "zevtyardt-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/zevtyardt/proxy-list/main/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 4515541,
+      "candidates": 240348
+    },
+    {
+      "name": "zevtyardt-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/zevtyardt/proxy-list/main/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 2812368,
+      "candidates": 150079
+    },
+    {
+      "name": "zevtyardt-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/zevtyardt/proxy-list/main/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 3222178,
+      "candidates": 172087
+    },
+    {
+      "name": "zloi-http",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/zloi-user/hideip.me/main/http.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 528,
+      "candidates": 0
+    },
+    {
+      "name": "zloi-https",
+      "protocol": "http",
+      "url": "https://raw.githubusercontent.com/zloi-user/hideip.me/main/https.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 216182,
+      "candidates": 0
+    },
+    {
+      "name": "zloi-socks4",
+      "protocol": "socks4",
+      "url": "https://raw.githubusercontent.com/zloi-user/hideip.me/main/socks4.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 10272,
+      "candidates": 0
+    },
+    {
+      "name": "zloi-socks5",
+      "protocol": "socks5",
+      "url": "https://raw.githubusercontent.com/zloi-user/hideip.me/main/socks5.txt",
+      "status": "ok",
+      "httpStatus": 200,
+      "bytes": 10806,
+      "candidates": 0
+    }
+  ],
+  "proxies": [
+    "http://1.10.185.111:443",
+    "http://101.132.222.120:80",
+    "http://101.132.248.7:3128",
+    "http://139.162.78.109:8080",
+    "http://145.220.227.18:8080",
+    "http://145.220.227.23:1081",
+    "http://145.220.227.34:3128",
+    "http://154.201.126.44:8080",
+    "http://185.76.242.207:80",
+    "http://203.18.159.164:80",
+    "http://206.135.47.106:999",
+    "http://217.216.36.65:80",
+    "http://35.183.29.62:24659",
+    "http://45.195.91.59:8080",
+    "http://47.89.241.242:80",
+    "http://51.17.99.135:59396",
+    "http://84.17.47.148:9002",
+    "http://84.17.47.149:9002",
+    "http://84.17.47.150:9002",
+    "socks4://1.52.252.83:1080",
+    "socks4://109.68.189.22:54643",
+    "socks4://129.203.193.157:1081",
+    "socks4://139.162.78.109:8080",
+    "socks4://149.248.201.109:9000",
+    "socks4://167.99.3.26:5344",
+    "socks4://167.99.3.26:5921",
+    "socks4://168.110.106.228:20206",
+    "socks4://192.252.208.70:14282",
+    "socks4://24.249.199.12:4145",
+    "socks4://31.43.63.70:4145",
+    "socks4://72.195.101.99:4145",
+    "socks4://72.37.216.68:4145",
+    "socks4://72.49.49.11:31034",
+    "socks4://85.192.62.252:1080",
+    "socks4://98.178.72.21:10919",
+    "socks4://98.191.0.47:4145",
+    "socks5://1.10.186.131:1080",
+    "socks5://1.53.24.75:1080",
+    "socks5://104.219.236.127:1080",
+    "socks5://118.71.50.229:1080",
+    "socks5://138.68.60.8:1080",
+    "socks5://139.162.78.109:8080",
+    "socks5://184.178.172.18:15280",
+    "socks5://192.252.208.70:14282",
+    "socks5://192.252.216.81:4145",
+    "socks5://193.106.61.86:1080",
+    "socks5://208.102.51.6:58208",
+    "socks5://216.105.143.146:4145",
+    "socks5://46.232.249.209:40001",
+    "socks5://66.42.224.229:41679",
+    "socks5://68.71.245.206:4145",
+    "socks5://69.61.200.104:36181",
+    "socks5://8.215.15.163:51",
+    "socks5://91.107.179.68:10809",
+    "socks5://94.183.150.152:1080"
+  ],
+  "lastCheck": {
+    "generatedAt": "2026-12-19T10:57:36.946Z",
+    "durationMs": 3497,
+    "mode": "tcp",
+    "game": null,
+    "checked": 55,
+    "alive": 45,
+    "reasons": {
+      "tcp failed": 10
+    },
+    "proxies": [
+      "http://101.132.222.120:80",
+      "http://101.132.248.7:3128",
+      "http://139.162.78.109:8080",
+      "http://145.220.227.18:8080",
+      "http://145.220.227.23:1081",
+      "http://145.220.227.34:3128",
+      "http://154.201.126.44:8080",
+      "http://185.76.242.207:80",
+      "http://203.18.159.164:80",
+      "http://217.216.36.65:80",
+      "http://35.183.29.62:24659",
+      "http://45.195.91.59:8080",
+      "http://47.89.241.242:80",
+      "http://51.17.99.135:59396",
+      "http://84.17.47.148:9002",
+      "http://84.17.47.149:9002",
+      "http://84.17.47.150:9002",
+      "socks4://139.162.78.109:8080",
+      "socks4://149.248.201.109:9000",
+      "socks4://167.99.3.26:5344",
+      "socks4://167.99.3.26:5921",
+      "socks4://168.110.106.228:20206",
+      "socks4://192.252.208.70:14282",
+      "socks4://24.249.199.12:4145",
+      "socks4://31.43.63.70:4145",
+      "socks4://72.195.101.99:4145",
+      "socks4://72.37.216.68:4145",
+      "socks4://72.49.49.11:31034",
+      "socks4://98.178.72.21:10919",
+      "socks4://98.191.0.47:4145",
+      "socks5://1.10.186.131:1080",
+      "socks5://104.219.236.127:1080",
+      "socks5://138.68.60.8:1080",
+      "socks5://139.162.78.109:8080",
+      "socks5://184.178.172.18:15280",
+      "socks5://192.252.208.70:14282",
+      "socks5://192.252.216.81:4145",
+      "socks5://216.105.143.146:4145",
+      "socks5://46.232.249.209:40001",
+      "socks5://66.42.224.229:41679",
+      "socks5://68.71.245.206:4145",
+      "socks5://69.61.200.104:36181",
+      "socks5://8.215.15.163:51",
+      "socks5://91.107.179.68:10809",
+      "socks5://94.183.150.152:1080"
+    ]
+  }
+}
