@@ -39,13 +39,14 @@ jobs:
 
           WORK="$RUNNER_TEMP/data"
           rm -rf "$WORK"
+          git worktree prune
 
           if git fetch origin data --depth=1 2>/dev/null; then
-            git worktree add --detach "$WORK" FETCH_HEAD
+            git worktree add --force --detach "$WORK" FETCH_HEAD
             git -C "$WORK" checkout -B data
           else
             # ветки data ещё нет — создаём сироту, в ней только out/
-            git worktree add --detach "$WORK" HEAD
+            git worktree add --force --detach "$WORK" HEAD
             git -C "$WORK" checkout --orphan data
             git -C "$WORK" rm -rf . >/dev/null 2>&1 || true
           fi
